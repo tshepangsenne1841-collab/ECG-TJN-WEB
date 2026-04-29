@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Contact Us</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Ubuntu+Condensed" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Slab" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css" integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/nav.css">
+    <link rel="stylesheet" href="styles/footer.css">
+    <link rel="stylesheet" href="styles/skewed-header.css">
+    <link rel="stylesheet" href="styles/page-container.css">
+    <link rel="stylesheet" href="styles/helpers.css">
+    <link rel="stylesheet" href="styles/contact.css">
+    <link rel="stylesheet" href="styles/form.css">
+    <link rel="stylesheet" href="styles/buttons.css">
+    <link rel="stylesheet" href="styles/media-queries.css">
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body { margin:0; padding:0; }
+
+/* Fixed navbar */
+.navbar-custom {
+  background-color: white;
+  border-bottom: 1px solid #ddd;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 9999;
+  padding: 0.5rem 1rem;
+}
+
+.navbar-custom .nav-link {
+  color: black !important;
+  font-weight: 500;
+  margin: 0 8px;
+}
+
+.navbar-custom .nav-link:hover { text-decoration: underline; }
+
+.logo-container { display:flex; align-items:center; gap:8px; }
+
+.logo-container img { height:40px; width:40px; }
+
+.logo-text {
+  font-size: 18px;
+  font-weight: bold;
+  color: black;
+  white-space: nowrap;
+}
+
+.account-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: black;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.account-btn i { font-size:20px; }
+
+.account-text { display:block; }
+
+.dropdown-menu { min-width: 300px; padding:15px; overflow:hidden; }
+
+.dropdown-menu input { margin-bottom:10px; }
+
+@media (min-width: 992px) { .center-nav { position:absolute; left:55%; transform:translateX(-50%); } }
+
+body { padding-top:70px; }
+
+.form-toggle { cursor:pointer; color:blue; text-decoration:underline; }
+
+.slide { transition: all 0.4s ease; }
+
+/* Logged in display */
+.logged-in-btn {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:black;
+  font-weight:bold;
+}
+.logged-in-btn i {
+  font-size:24px;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+
+  <!-- Left Logo -->
+  <a class="navbar-brand logo-container" href="#">
+    <img src="images/logos/Zebulun-logo.jpg" alt="Logo">
+    <div class="logo-text">ECG TJN TRIBE OF ZEBULUN SA</div>
+  </a>
+
+  <!-- Mobile Toggle -->
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <!-- Middle Nav -->
+  <div class="collapse navbar-collapse justify-content-center center-nav" id="navbarContent">
+    <ul class="navbar-nav text-center">
+      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="contact_and_Support.html">Contact and Support</a></li>
+      <li class="nav-item"><a class="nav-link" href="prophetic-materials.html">Prophetic Materials</a></li>
+      <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+      <li class="nav-item"><a class="nav-link" href="Business-Advertisement.html">Business Ad</a></li>
+      <li class="nav-item"><a class="nav-link" href="investments.html">Investment</a></li>
+    </ul>
+  </div>
+
+  <!-- Right Account / Logged in -->
+  <div class="ms-auto" id="accountSection"></div>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// LocalStorage demo users
+let users = JSON.parse(localStorage.getItem('demoUsers')) || [];
+let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+// Update navbar
+function updateNavbar(){
+  const section = document.getElementById('accountSection');
+  if(currentUser){
+    section.innerHTML = `
+      <div class="logged-in-btn">
+        <i class="bi bi-person-circle"></i>
+        ${currentUser.name} – A ZEBULUNITE
+        <button class="btn btn-sm btn-outline-dark ms-2" onclick="logout()">Logout</button>
+      </div>
+    `;
+  } else {
+    section.innerHTML = `
+      <div class="dropdown" id="accountDropdownWrapper">
+        <div class="account-btn" data-bs-toggle="dropdown">
+          <i class="bi bi-person-circle"></i>
+          <div class="account-text">My Account</div>
+        </div>
+        <div class="dropdown-menu dropdown-menu-end" id="accountDropdown">
+          <form id="loginForm" class="slide">
+            <h6 class="mb-2">Login</h6>
+            <input type="email" class="form-control" placeholder="Email" required>
+            <input type="password" class="form-control" placeholder="Password" required>
+            <button type="submit" class="btn btn-dark w-100 mt-2">Login</button>
+            <p class="mt-2 text-center">Don't have an account? 
+              <span class="form-toggle" onclick="showRegister()">Register</span>
+            </p>
+          </form>
+          <form id="registerForm" class="slide" style="display:none;">
+            <h6 class="mb-2">Register</h6>
+            <input type="text" class="form-control" placeholder="Full Name" required>
+            <input type="email" class="form-control" placeholder="Email" required>
+            <input type="password" class="form-control" placeholder="Password" required>
+            <input type="password" class="form-control" placeholder="Confirm Password" required>
+            <button type="submit" class="btn btn-dark w-100 mt-2">Register</button>
+            <p class="mt-2 text-center">Already have an account? 
+              <span class="form-toggle" onclick="showLogin()">Login</span>
+            </p>
+          </form>
+        </div>
+      </div>
+    `;
+    attachFormListeners();
+  }
+}
+
+// Logout
+function logout(){
+  currentUser=null;
+  localStorage.removeItem('currentUser');
+  updateNavbar();
+}
+
+// Toggle login/register
+function showRegister(){
+  document.getElementById('loginForm').style.transform='translateX(-100%)';
+  setTimeout(()=>{
+    document.getElementById('loginForm').style.display='none';
+    document.getElementById('loginForm').style.transform='translateX(0)';
+    document.getElementById('registerForm').style.display='block';
+    document.getElementById('registerForm').style.transform='translateX(100%)';
+    setTimeout(()=>{document.getElementById('registerForm').style.transform='translateX(0)';},10);
+  },300);
+}
+
+function showLogin(){
+  document.getElementById('registerForm').style.transform='translateX(100%)';
+  setTimeout(()=>{
+    document.getElementById('registerForm').style.display='none';
+    document.getElementById('registerForm').style.transform='translateX(0)';
+    document.getElementById('loginForm').style.display='block';
+    document.getElementById('loginForm').style.transform='translateX(-100%)';
+    setTimeout(()=>{document.getElementById('loginForm').style.transform='translateX(0)';},10);
+  },300);
+}
+
+// Attach listeners
+function attachFormListeners(){
+  const registerForm = document.getElementById('registerForm');
+  if(registerForm){
+    registerForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      let name=this[0].value.trim();
+      let email=this[1].value.trim();
+      let pass=this[2].value;
+      let confirmPass=this[3].value;
+      if(pass!==confirmPass){ alert('Passwords do not match!'); return; }
+      if(users.find(u=>u.email===email)){ alert('Email already registered!'); return; }
+      users.push({name,email,pass});
+      localStorage.setItem('demoUsers',JSON.stringify(users));
+      alert('Registration successful! You can now login.');
+      showLogin();
+    });
+  }
+  const loginForm = document.getElementById('loginForm');
+  if(loginForm){
+    loginForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      let email=this[0].value.trim();
+      let pass=this[1].value;
+      let user = users.find(u=>u.email===email && u.pass===pass);
+      if(user){
+        currentUser=user;
+        localStorage.setItem('currentUser',JSON.stringify(user));
+        updateNavbar();
+        alert(`Welcome, ${user.name}!`);
+      } else { alert('Invalid email or password!'); }
+    });
+  }
+}
+
+// Init
+attachFormListeners();
+updateNavbar();
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Page Container</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #ccc; /* gray page container background */
+    }
+
+    .page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: white; /* slightly lighter gray for container */
+      padding: 40px 20px;
+      box-sizing: border-box;
+      border-radius: 12px;
+    }
+
+
+    /* Layout grid: sidebar + main content */
+    .main-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    /* Sidebar */
+    .company-metadata-sidebar-wrapper {
+      flex: 1 1 250px;
+      max-width: 300px;
+      background-color: #d0d0d0;
+      padding: 20px;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+
+    .company-metadata-sidebar-wrapper h3 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .company-metadata-sidebar-wrapper p {
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* Contact grid wrapper */
+    .contact-grid-wrapper {
+      flex: 2 1 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Company details */
+    .company-details-wrapper {
+      background-color: #d0d0d0;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .company-details-wrapper h3 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .company-details-wrapper p {
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* Contact form wrapper */
+    .contact-form-wrapper {
+      background-color: #d0d0d0;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .contact-form-wrapper h3 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .contact-form-wrapper form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-form-wrapper input,
+    .contact-form-wrapper textarea {
+      padding: 12px;
+      font-size: 1em;
+      border: 1px solid #999;
+      border-radius: 6px;
+      resize: none;
+      box-sizing: border-box;
+    }
+
+    .contact-form-wrapper button {
+      padding: 12px;
+      font-size: 1em;
+      font-weight: bold;
+      color: #111;
+      background-color: #00f0ff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .contact-form-wrapper button:hover {
+      background-color: #00c0e6;
+      transform: scale(1.05);
+    }
+
+    /* Responsive layout */
+    @media (max-width: 900px) {
+      .main-content {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-container">
+
+
+    <!-- Main content: sidebar + contact grid -->
+    <div class="main-content">
+
+      <!-- Sidebar -->
+      <div class="company-metadata-sidebar-wrapper">
+        <h3>ECG TJN TRIBE OF ZEBULUN SA</h3>
+        <p><strong>Headquarters address:</strong> ECG TJN MIDRAND BRANCH</p>
+        <p><strong>Phone:</strong> +1 234 567 890</p>
+        <p><strong>Email:</strong> info@company.com</p>
+      </div>
+
+      <!-- Contact grid wrapper -->
+      <div class="contact-grid-wrapper">
+
+        <!-- Company details -->
+        <div class="company-details-wrapper">
+          <h3>About the Tribe</h3>
+          <p>We provide a solution such as: Uniting the tribe members to act as one, those in different branches use our platform to purches Prophetic Matrials,get mentorship, and learn or invest in different types of investements. If there is any issues or questions you want to ask Provide your details below and we will contact you  as soon as possible</p>
+        </div>
+
+        <!-- Contact form -->
+        <div class="contact-form-wrapper">
+          <h3>Contact Us</h3>
+          <form id="contactForm">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Simple JS to handle form submission
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Thank you! Your message has been sent.');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soft Neon Footer with Brand Icons</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: #fff;
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    footer.neon-footer {
+      background: white;
+      color: #fff;
+      text-align: center;
+      padding: 4px 20px;
+      border-top: 2px solid #00f0ff;
+      position: relative;
+      overflow: hidden;
+      animation: footerPulse 3s infinite alternate;
+    }
+
+    @keyframes footerPulse {
+      0% { box-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff; }
+      50% { box-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
+      100% { box-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff; }
+    }
+
+    .neon-footer .footer-logo {
+      font-size: 2.5em;
+      color: #00f0ff;
+      text-shadow: 0 0 3px #00f0ff, 0 0 6px #00f0ff, 0 0 12px #00f0ff;
+      margin-bottom: 20px;
+      transition: 0.3s;
+      animation: logoPulse 2s infinite alternate;
+    }
+
+    @keyframes logoPulse {
+      0% { text-shadow: 0 0 3px #00f0ff, 0 0 6px #00f0ff, 0 0 12px #00f0ff; }
+      50% { text-shadow: 0 0 6px #00f0ff, 0 0 12px #00f0ff, 0 0 18px #00f0ff; }
+      100% { text-shadow: 0 0 3px #00f0ff, 0 0 6px #00f0ff, 0 0 12px #00f0ff; }
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links li a {
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .footer-links li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -5px;
+      background: #00f0ff;
+      transition: width 0.3s;
+    }
+
+    .footer-links li a:hover::after {
+      width: 100%;
+    }
+
+    .social-icons {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .social {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.5em;
+      transition: 0.3s;
+      animation: socialPulse 2s infinite alternate, float 3s infinite ease-in-out;
+      color: #fff;
+    }
+
+    @keyframes socialPulse {
+      0% { box-shadow: 0 0 2px currentColor, 0 0 4px currentColor; }
+      50% { box-shadow: 0 0 4px currentColor, 0 0 8px currentColor; }
+      100% { box-shadow: 0 0 2px currentColor, 0 0 4px currentColor; }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Stagger the pulses */
+    .social:nth-child(1) { animation-delay: 0s, 0s; }
+    .social:nth-child(2) { animation-delay: 0.3s, 0.2s; }
+    .social:nth-child(3) { animation-delay: 0.6s, 0.4s; }
+
+    /* Brand colors for each icon */
+    .social.whatsapp { color: #25D366; border-color: #25D366; }
+    .social.facebook { color: #3b5998; border-color: #3b5998; }
+    .social.telegram { color: #0088cc; border-color: #0088cc; }
+
+    .social:hover {
+      color: #111;
+      background-color: currentColor;
+      /* softened hover glow */
+      box-shadow: 0 0 8px currentColor, 0 0 16px currentColor;
+    }
+
+    .footer-copy {
+      font-size: 0.8em;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+
+  <footer class="neon-footer">
+    <div class="footer-content">
+      <h2 class="footer-logo">ECG TJN TRIBE OF ZEBULUN SA</h2>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact_and_Support.html">Contact</a></li>
+      </ul>
+      <div class="social-icons">
+        <a href="#" class="social whatsapp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="social facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social telegram"><i class="fab fa-telegram-plane"></i></a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 ECG TJN TRIBE OF ZEBULUN SA. All rights reserved.</p>
+  </footer>
+</body>
+</html>
+</body>
+</html>
